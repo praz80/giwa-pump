@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIWA PUMP</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3ff;--ink:#101b3d;--card:#fff;--hot:#2446d8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1430;--ink:#e8edff;--card:#17214a;--hot:#8aa2ff}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:40rem;margin:auto;padding:1rem}
+h1{font-size:2.6rem;margin:0}section{background:var(--card);padding:1rem;margin:1rem 0;border-radius:6px}
+input,button{font:inherit;padding:.6rem;margin:.25rem 0}input{width:100%;box-sizing:border-box}
+button{background:var(--hot);color:var(--card);border:0;border-radius:4px;cursor:pointer}
+#plan{border:3px solid var(--hot)}li,p,a,pre{overflow-wrap:anywhere;white-space:pre-wrap}progress{width:100%;height:1.5rem}
+#dock{position:fixed;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;background:var(--card);border-top:3px solid var(--hot);padding:0 1rem}
+body{padding-bottom:12rem}
+#status:empty::before{content:"Siap."}
+</style>
+</head>
+<body>
+<h1>GIWA PUMP</h1>
+<p>Testnet GIWA Sepolia (91342). Token di sini tidak bernilai uang.</p>
+<button id="connect">Connect wallet</button>
+
+<section id="operator" hidden><h2>Preset fee (operator)</h2><button id="load">Muat preset</button><button id="cfg">Preview Config milik sendiri</button><ul id="presets"></ul><pre id="env"></pre></section>
+<section><h2>Buat token</h2>
+<input id="name" placeholder="Nama token" maxlength="32"><input id="symbol" placeholder="Symbol" maxlength="10"><input id="uri" placeholder="Metadata URI (https:// atau ipfs://)">
+<button id="create">Preview pembuatan</button></section>
+<section><h2>Market</h2>
+<input id="curve" value="0x5134D8966e9048F0216D990265fA6E4f9BCeF140" placeholder="Alamat bonding curve (0x…)"><button id="refresh">Lihat progres graduation</button>
+<p id="market"></p><progress id="bar" max="10000" value="0"></progress><a id="pool" target="_blank" rel="noopener" hidden></a>
+<button id="graduate" hidden>Preview migrasi</button>
+<input id="amount" inputmode="decimal" placeholder="Jumlah (ETH/WETH untuk wrap dan beli, token untuk jual)">
+<label>Slippage % <input id="slippage" inputmode="decimal" value="1"></label>
+<button id="wrap">Preview wrap ETH</button> <button id="buy">Preview beli</button> <button id="sell">Preview jual</button></section>
+<div id="dock">
+<p id="status" role="status"></p>
+<section id="plan" hidden><h2 id="planTitle"></h2><ul id="planLines"></ul><button id="confirm">Konfirmasi dan tanda tangani</button> <button id="cancel">Batal</button></section>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

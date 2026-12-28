@@ -1,0 +1,13 @@
+{
+  "name": "giwa-pump",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test test/core.test.ts",
+    "verify": "npm test && npm run build"
+  },
+  "dependencies": { "@ammora-protocol/sdk": "0.4.4", "viem": "2.55.18" },
+  "devDependencies": { "typescript": "5.9.3", "vite": "7.1.12" }
+}
